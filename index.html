@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap Teknik Dirgantara</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles for Animations -->
+  <style>
+    @keyframes fadeInZoom {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-zoom {
+      animation: fadeInZoom 0.2s ease-out forwards;
+    }
+    
+    /* Mengizinkan scrollbar yang lebih rapi (opsional) */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a; 
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155; 
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569; 
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans relative overflow-x-hidden selection:bg-blue-500/30 min-h-screen">
+
+  <!-- Latar Belakang Bintang -->
+  <div class="fixed inset-0 z-0 pointer-events-none opacity-50">
+    <div id="star-container"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-blue-900/10 via-slate-950 to-purple-900/10"></div>
+  </div>
+
+  <!-- Konten Utama -->
+  <div class="relative z-10 max-w-5xl mx-auto px-4 py-16 sm:px-6 lg:px-8">
+    
+    <!-- Bagian Header -->
+    <div class="text-center mb-20">
+      <div class="inline-flex items-center justify-center p-3 bg-blue-500/10 rounded-full mb-4 ring-1 ring-blue-500/30">
+        <i data-lucide="rocket" class="w-8 h-8 text-blue-400"></i>
+      </div>
+      <h1 class="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 tracking-tight mb-4">
+        Roadmap Aerospace Engineering
+      </h1>
+      <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto">
+        Panduan komprehensif langkah demi langkah untuk menguasai Ilmu Teknik Dirgantara, dari konsep dasar hingga eksplorasi antariksa.
+      </p>
+    </div>
+
+    <!-- Bagian Timeline -->
+    <div class="relative">
+      <!-- Garis Tengah (Desktop) -->
+      <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-blue-500/50 via-cyan-500/50 to-purple-500/50 -translate-x-1/2 rounded-full"></div>
+
+      <!-- Kontainer Modul Roadmap -->
+      <div id="timeline-container" class="space-y-12">
+        <!-- Akan diisi oleh JavaScript -->
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="mt-24 text-center pb-8 border-t border-slate-800/50 pt-8">
+      <p class="text-slate-500 text-sm">
+        "The sky is not the limit, it's just the beginning." <br/>
+        Selamat merakit masa depan kedirgantaraan Anda!
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal untuk Detail -->
+  <div id="modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm transition-opacity">
+    <div id="modal-content-container" class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden animate-zoom">
+      <!-- Isi Modal Akan diisi oleh JavaScript -->
+    </div>
+  </div>
+
+  <!-- Script Logika Aplikasi -->
+  <script>
+    // Data Roadmap Lengkap
+    const roadmapData = [
+      {
+        id: 1,
+        phase: 'Fase 1: Fondasi Dasar',
+        title: 'Matematika & Ilmu Alam',
+        shortDesc: 'Membangun dasar logika, perhitungan, dan pemahaman hukum alam semesta.',
+        icon: 'calculator',
+        colors: { dot: 'bg-blue-500', text: 'text-blue-400', bgLight: 'bg-blue-500/10', modalBg: 'bg-blue-500/20' },
+        details: [
+          'Kalkulus (Diferensial, Integral, Multivariabel)',
+          'Persamaan Diferensial Biasa & Parsial',
+          'Aljabar Linear & Matriks',
+          'Fisika Dasar (Mekanika Klasik, Elektromagnetisme)',
+          'Pemrograman Dasar (Python, C++, atau MATLAB)'
+        ]
+      },
+      {
+        id: 2,
+        phase: 'Fase 2: Teknik Dasar',
+        title: 'Prinsip Keteknikan',
+        shortDesc: 'Mempelajari bagaimana material dan gaya berinteraksi dalam sistem mekanis.',
+        icon: 'book-open',
+        colors: { dot: 'bg-cyan-500', text: 'text-cyan-400', bgLight: 'bg-cyan-500/10', modalBg: 'bg-cyan-500/20' },
+        details: [
+          'Statika & Dinamika Struktur',
+          'Termodinamika Teknik',
+          'Mekanika Bahan / Material',
+          'Gambar Teknik & CAD (SolidWorks, AutoCAD)',
+          'Mekanika Fluida Dasar'
+        ]
+      },
+      {
+        id: 3,
+        phase: 'Fase 3: Inti Kedirgantaraan',
+        title: 'Aerodinamika & Propulsi',
+        shortDesc: 'Jantung dari teknik dirgantara: udara, gaya angkat, dan daya dorong.',
+        icon: 'wind',
+        colors: { dot: 'bg-teal-500', text: 'text-teal-400', bgLight: 'bg-teal-500/10', modalBg: 'bg-teal-500/20' },
+        details: [
+          'Aerodinamika Inkompresibel & Kompresibel',
+          'Teori Airfoil dan Sayap (Wing Theory)',
+          'Sistem Propulsi (Mesin Jet, Turbofan, Turboprop)',
+          'Propulsi Roket (Kimia & Elektrik)',
+          'Perpindahan Panas (Heat Transfer)'
+        ]
+      },
+      {
+        id: 4,
+        phase: 'Fase 4: Struktur & Kinerja',
+        title: 'Mekanika & Struktur Pesawat',
+        shortDesc: 'Merancang kendaraan yang ringan namun kuat untuk menahan beban ekstrem penerbangan.',
+        icon: 'plane',
+        colors: { dot: 'bg-green-500', text: 'text-green-400', bgLight: 'bg-green-500/10', modalBg: 'bg-green-500/20' },
+        details: [
+          'Struktur Kedirgantaraan (Tegangan, Regangan, Kelelahan)',
+          'Material Komposit Lanjutan',
+          'Mekanika Penerbangan (Kinerja Pesawat Udara)',
+          'Dinamika dan Kendali Terbang (Stabilitas Statis & Dinamis)',
+          'Aeroelastisitas'
+        ]
+      },
+      {
+        id: 5,
+        phase: 'Fase 5: Sistem Tingkat Lanjut',
+        title: 'Avionik & Astrodinamika',
+        shortDesc: 'Masuk ke ranah sistem elektronik kompleks dan mekanika ruang angkasa.',
+        icon: 'globe',
+        colors: { dot: 'bg-indigo-500', text: 'text-indigo-400', bgLight: 'bg-indigo-500/10', modalBg: 'bg-indigo-500/20' },
+        details: [
+          'Astrodinamika (Mekanika Orbital & Trajektori)',
+          'Sistem Navigasi & Panduan (GNC)',
+          'Avionik dan Instrumen Pesawat',
+          'Dinamika Fluida Komputasi (CFD - Ansys, OpenFOAM)',
+          'Analisis Elemen Hingga (FEA)'
+        ]
+      },
+      {
+        id: 6,
+        phase: 'Fase 6: Spesialisasi & Mahir',
+        title: 'Desain & Inovasi',
+        shortDesc: 'Menggabungkan semua ilmu untuk merancang pesawat atau wahana antariksa nyata.',
+        icon: 'rocket',
+        colors: { dot: 'bg-purple-500', text: 'text-purple-400', bgLight: 'bg-purple-500/10', modalBg: 'bg-purple-500/20' },
+        details: [
+          'Desain Konseptual Pesawat Udara / Wahana Antariksa',
+          'Sistem Udara Tak Berawak (UAV / Drone)',
+          'Penerbangan Hipersonik',
+          'Desain Sistem Satelit (Spacecraft Design)',
+          'Manajemen Proyek Rekayasa'
+        ]
+      }
+    ];
+
+    // Fungsi Render Latar Belakang Bintang
+    function renderStars() {
+      const container = document.getElementById('star-container');
+      let starsHTML = '';
+      for (let i = 0; i < 50; i++) {
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        const size = Math.random() * 3 + 1;
+        const duration = Math.random() * 3 + 2;
+        
+        starsHTML += `
+          <div class="absolute bg-white rounded-full animate-pulse"
+               style="left: ${left}%; top: ${top}%; width: ${size}px; height: ${size}px; animation-duration: ${duration}s">
+          </div>
+        `;
+      }
+      container.innerHTML = starsHTML;
+    }
+
+    // Fungsi Render Timeline
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      let timelineHTML = '';
+
+      roadmapData.forEach((module, index) => {
+        const isEven = index % 2 === 0;
+        const alignClass = isEven ? 'md:flex-row' : 'md:flex-row-reverse';
+        const cardAlign = isEven ? 'md:pr-16' : 'md:pl-16';
+
+        timelineHTML += `
+          <div class="relative flex flex-col md:flex-row items-center ${alignClass} group">
+            
+            <!-- Titik Timeline (Desktop) -->
+            <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-slate-900 border-4 border-slate-800 items-center justify-center z-10 shadow-[0_0_15px_rgba(0,0,0,0.5)] group-hover:border-slate-600 transition-colors duration-300">
+              <div class="w-4 h-4 rounded-full ${module.colors.dot} shadow-[0_0_10px_currentColor]"></div>
+            </div>
+
+            <!-- Kartu Konten -->
+            <div class="w-full md:w-1/2 ${cardAlign}">
+              <div onclick="openModal(${module.id})" class="bg-slate-900/80 backdrop-blur-md border border-slate-800 p-6 rounded-2xl cursor-pointer hover:border-slate-600 hover:bg-slate-800/80 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-xl group/card">
+                <div class="flex items-start gap-4">
+                  <div class="p-4 rounded-xl ${module.colors.bgLight} shrink-0">
+                    <i data-lucide="${module.icon}" class="w-8 h-8 ${module.colors.text}"></i>
+                  </div>
+                  <div class="flex-1">
+                    <span class="text-xs font-bold tracking-wider uppercase ${module.colors.text} mb-1 block">
+                      ${module.phase}
+                    </span>
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover/card:text-blue-300 transition-colors">
+                      ${module.title}
+                    </h3>
+                    <p class="text-slate-400 text-sm line-clamp-2 mb-4">
+                      ${module.shortDesc}
+                    </p>
+                    <div class="flex items-center text-sm font-medium text-slate-300 group-hover/card:text-white transition-colors">
+                      Lihat Silabus <i data-lucide="chevron-right" class="w-4 h-4 ml-1 group-hover/card:translate-x-1 transition-transform"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = timelineHTML;
+    }
+
+    // --- Logika Modal ---
+    const modal = document.getElementById('modal');
+    const modalContentContainer = document.getElementById('modal-content-container');
+
+    function openModal(id) {
+      const module = roadmapData.find(m => m.id === id);
+      if (!module) return;
+
+      const detailsList = module.details.map(detail => `
+        <li class="flex items-start gap-3 text-slate-200 bg-slate-800/50 p-3 rounded-lg border border-slate-700/50">
+          <i data-lucide="check-circle-2" class="w-5 h-5 mt-0.5 shrink-0 ${module.colors.text}"></i>
+          <span>${detail}</span>
+        </li>
+      `).join('');
+
+      modalContentContainer.innerHTML = `
+        <div class="p-6 ${module.colors.modalBg} border-b border-slate-700 flex justify-between items-start">
+          <div>
+            <p class="text-sm font-semibold text-slate-300 mb-1">${module.phase}</p>
+            <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+              <i data-lucide="${module.icon}" class="w-8 h-8 ${module.colors.text}"></i>
+              ${module.title}
+            </h3>
+          </div>
+          <button onclick="closeModal()" class="text-slate-400 hover:text-white transition-colors bg-slate-800 hover:bg-slate-700 p-2 rounded-full">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        
+        <div class="p-6">
+          <p class="text-slate-300 mb-6 italic">"${module.shortDesc}"</p>
+          
+          <h4 class="text-lg font-semibold text-white mb-4 flex items-center gap-2">
+            <i data-lucide="star" class="w-5 h-5 text-yellow-400"></i>
+            Topik Pembelajaran Utama:
+          </h4>
+          
+          <ul class="space-y-3">
+            ${detailsList}
+          </ul>
+        </div>
+        
+        <div class="p-4 border-t border-slate-800 bg-slate-900/50 flex justify-end">
+          <button onclick="closeModal()" class="px-5 py-2 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors font-medium">
+            Tutup
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      
+      // Render ulang ikon yang baru dimasukkan ke dalam DOM modal
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+
+    // Menutup modal jika diklik di area luar modal
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeModal();
+      }
+    });
+
+    // Inisialisasi awal saat halaman dimuat
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStars();
+      renderTimeline();
+      
+      // Render semua ikon (lucide-react di-replace dengan lucide vanilla JS)
+      lucide.createIcons();
+    });
+
+  </script>
+</body>
+</html>
